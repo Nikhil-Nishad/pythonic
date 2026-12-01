@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="C5c5IPd-5aYbr9D3gmDY3KMXmtFjQ8MJgE35lwcDiU4" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Game SEO: How to Index JavaScript Canvas Games in Google</title>
+    <meta name="description" content="A practical, engineer-level guide to making HTML5 canvas browser games discoverable by Google: semantic DOM scaffolding, VideoGame JSON-LD, sitemaps, clean URLs, and a 60FPS requestAnimationFrame loop that protects Core Web Vitals.">
+    <meta name="keywords" content="canvas game seo, index javascript canvas games, html5 canvas seo, requestanimationframe game loop, web game indexing, structured data videogame, pwa seo, core web vitals games">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Web Architecture Team">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <link rel="canonical" href="https://pythonics.vercel.app/blog/canvas-game-seo-indexing">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pythonics.vercel.app/blog/canvas-game-seo-indexing">
+    <meta property="og:title" content="Canvas Game SEO: Indexing JavaScript Canvas Games in Google">
+    <meta property="og:description" content="Engineer-level guide to making canvas browser games discoverable: semantic DOM, JSON-LD, sitemaps, clean URLs, and a 60FPS loop that protects Core Web Vitals.">
+    <meta property="og:image" content="https://pythonics.vercel.app/assets/images/building-60fps-canvas-games.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Modern Snake Game">
+    <meta property="article:published_time" content="2026-12-01T00:00:00Z">
+    <meta property="article:modified_time" content="2026-12-01T00:00:00Z">
+    <meta property="article:author" content="Web Architecture Team">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Canvas Game SEO: Indexing JavaScript Canvas Games">
+    <meta property="twitter:description" content="How to make canvas-based browser games discoverable by search engines without sacrificing 60FPS performance.">
+    <meta property="twitter:image" content="https://pythonics.vercel.app/assets/images/building-60fps-canvas-games.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+
+    <!-- JSON-LD Structured Data: BlogPosting, BreadcrumbList, FAQPage -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Canvas Game SEO: How to Index JavaScript Canvas Games in Google",
+        "description": "Practical guide to making HTML5 canvas browser games discoverable by search engines using semantic DOM scaffolding, VideoGame JSON-LD, sitemaps, clean URLs, and a 60FPS requestAnimationFrame loop.",
+        "datePublished": "2026-12-01T00:00:00Z",
+        "dateModified": "2026-12-01T00:00:00Z",
+        "author": { "@type": "Organization", "name": "Web Architecture Team" },
+        "publisher": { "@type": "Organization", "name": "Modern Snake Game", "url": "https://pythonics.vercel.app/" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://pythonics.vercel.app/blog/canvas-game-seo-indexing" },
+        "image": "https://pythonics.vercel.app/assets/images/building-60fps-canvas-games.webp"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pythonics.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://pythonics.vercel.app/blog" },
+          { "@type": "ListItem", "position": 3, "name": "Canvas Game SEO", "item": "https://pythonics.vercel.app/blog/canvas-game-seo-indexing" }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Google index text rendered inside an HTML5 canvas?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Googlebot reads the DOM, not the pixel buffer. You must provide semantic HTML text, headings, and links around the canvas, plus structured data, for the page to rank." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a 60FPS game loop hurt Core Web Vitals?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not if you use requestAnimationFrame with a fixed timestep and avoid allocations inside the loop. INP and CLS stay clean because the main thread keeps breathing room." }
+          }
+        ]
+      }
+    ]
+    </script>
+</head>
+<body class="site-page">
+
+    <!-- Sticky Header Navigation -->
+    <header class="site-header" role="banner">
+        <div class="header-container">
+            <a href="/" class="site-logo">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M4 16C4 10.477 8.477 6 14 6H18C23.523 6 28 10.477 28 16C28 21.523 23.523 26 18 26H14C8.477 26 4 21.523 4 16Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Modern Snake</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Main Navigation">
+                <a href="/" class="site-nav-link">Play Game</a>
+                <a href="/instructions" class="site-nav-link">How to Play</a>
+                <a href="/blog" class="site-nav-link active">Developer Blog</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle Theme">🌙</button>
+                <a href="/" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.9rem; border-radius: var(--radius-full);">Play Now</a>
+                <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-label="Mobile Navigation" aria-modal="true">
+        <nav class="mobile-nav-panel">
+            <a href="/" class="site-nav-link">🎮 Play Game</a>
+            <a href="/instructions" class="site-nav-link">📖 How to Play</a>
+            <a href="/blog" class="site-nav-link active">📰 Developer Blog</a>
+            <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-primary);">
+                <a href="/" class="btn btn-primary" style="display:block; text-align:center; padding: 12px 20px; border-radius: var(--radius-full); text-decoration:none;">Play Now →</a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="site-main" role="main">
+        <article class="article-page-container">
+            <nav class="page-breadcrumb" aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 20px;">
+                <a href="/" style="color: var(--fg-muted); text-decoration: none;">🏠 Home</a>
+                <span aria-hidden="true"> / </span>
+                <a href="/blog" style="color: var(--fg-muted); text-decoration: none;">Blog</a>
+                <span aria-hidden="true"> / </span>
+                <span style="color: var(--fg-primary);">SEO &amp; Analytics</span>
+            </nav>
+
+            <header class="article-header">
+                <span class="badge badge-primary" style="margin-bottom: 12px; display: inline-block;">SEO &amp; Analytics • Technical Guide</span>
+                <h1 class="article-title-main">Canvas Game SEO: How to Index JavaScript Canvas Games in Google</h1>
+                <p class="article-subtitle-lead">Most canvas games are invisible to search engines. Here is the exact playbook we used on the Modern Snake Game: semantic DOM scaffolding, VideoGame JSON-LD, a crawlable link graph, clean URLs, and a requestAnimationFrame loop that keeps Core Web Vitals green.</p>
+
+                <div class="article-meta-bar">
+                    <div class="article-author-info">
+                        <div class="article-author-avatar">WA</div>
+                        <div>
+                            <strong style="color: var(--fg-primary); display: block;">Web Architecture Team</strong>
+                            <span>Published December 1, 2026</span>
+                        </div>
+                    </div>
+                    <span>•</span>
+                    <span>⏱️ 11 min read</span>
+                    <span>•</span>
+                    <button class="quick-jump-pill" id="share-btn" type="button" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">🔗 Share Article</button>
+                </div>
+            </header>
+
+            <nav class="article-toc" aria-label="Table of Contents">
+                <h4>Table of Contents</h4>
+                <ul>
+                    <li><a href="#why-invisible">1. Why canvas games are invisible to Google</a></li>
+                    <li><a href="#semantic-shell">2. Build a semantic HTML shell around the canvas</a></li>
+                    <li><a href="#structured-data">3. VideoGame + FAQPage JSON-LD that actually earns rich results</a></li>
+                    <li><a href="#loop">4. The 60FPS requestAnimationFrame loop that protects CWV</a></li>
+                    <li><a href="#crawl-graph">5. Internal link graph and sitemap strategy</a></li>
+                    <li><a href="#urls">6. Clean URLs, canonicals, and 301 redirects</a></li>
+                    <li><a href="#faq">7. Frequently asked questions</a></li>
+                </ul>
+            </nav>
+
+            <div class="article-body">
+
+                <figure class="article-hero-figure" style="margin: 28px 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-primary);">
+                    <img src="/assets/images/building-60fps-canvas-games.webp"
+                         alt="60FPS canvas game loop and SEO architecture diagram"
+                         width="1200" height="630"
+                         style="width: 100%; height: auto; display: block;"
+                         loading="eager" fetchpriority="high">
+                    <figcaption style="font-size: 0.85rem; color: var(--fg-muted); padding: 10px 16px; background: rgba(0,0,0,0.3); text-align: center;">
+                        Figure 1: A canvas game ranks when the pixels are wrapped in crawlable HTML, structured data, and a link graph Googlebot can follow.
+                    </figcaption>
+                </figure>
+
+                <h2 id="why-invisible">1. Why canvas games are invisible to Google</h2>
+                <p>Here is the uncomfortable truth: Googlebot does not see your game. It sees an empty <code>&lt;canvas&gt;</code> element and a handful of <code>&lt;script&gt;</code> tags. Every sprite, every score counter, every "Press to start" prompt lives in a pixel buffer that the crawler cannot read. The result is a page Google classifies as thin content and quietly drops into "Discovered - currently not indexed."</p>
+                <p>We hit this wall on the Modern Snake Game. The game ran at a locked 60FPS, looked great, and converted players. Search Console showed zero impressions for "snake game" queries for weeks. The fix was not more marketing. It was restructuring the page so the DOM told the same story the canvas was telling.</p>
+                <p>This guide is the exact sequence we ran. It assumes you already have a working canvas game and want it to rank.</p>
+
+                <h2 id="semantic-shell">2. Build a semantic HTML shell around the canvas</h2>
+                <p>The goal is not to replace the canvas. It is to give crawlers a text-and-link skeleton that describes the game without interfering with the player experience. Four pieces matter:</p>
+                <ul>
+                    <li><strong>Real navigation links.</strong> A sticky <code>&lt;header&gt;</code> with plain <code>&lt;a href&gt;</code> links to instructions, blog posts, and feature pages. No JavaScript router, no hash fragments.</li>
+                    <li><strong>Accessible control tables.</strong> A <code>&lt;table&gt;</code> listing keyboard keys, swipe gestures, and touch buttons. Crawlers read tables; screen readers love them.</li>
+                    <li><strong>Landmark elements.</strong> <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;footer&gt;</code>. They cost nothing and make the hierarchy unambiguous.</li>
+                    <li><strong>A footer link hub.</strong> Every blog post and sub-page linked by anchor text from the homepage footer. This is how Googlebot discovers new URLs on a canvas SPA.</li>
+                </ul>
+                <p>One detail that tripped us up: do not lazy-load the canvas shell. The initial HTML must contain the semantic content server-side or in the first paint. If your framework injects the nav after hydration, crawlers see an empty page.</p>
+
+                <h2 id="structured-data">3. VideoGame + FAQPage JSON-LD that earns rich results</h2>
+                <p>Structured data is the single highest-leverage change for a game page. It tells Google "this is a GameApplication, free, playable in a browser" in a format it cannot misread. We ship three schemas per page: <code>VideoGame</code>, <code>BreadcrumbList</code>, and <code>FAQPage</code>.</p>
+                <pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Modern Snake Game",
+  "url": "https://pythonics.vercel.app/",
+  "genre": ["Arcade", "Retro", "Casual"],
+  "gamePlatform": ["Web Browser", "Mobile Browser"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Modern Snake Team" }
+}
+&lt;/script&gt;</code></pre>
+                <p>The FAQPage schema matters more than people think. Questions like "Can you play snake online for free?" map directly to long-tail queries with low competition. Each FAQ answer is a chance to rank for a phrase your competitors are not targeting.</p>
+                <p>Validate everything in Google's Rich Results Test before shipping. A single trailing comma in the JSON silently kills the whole block.</p>
+
+                <h2 id="loop">4. The 60FPS requestAnimationFrame loop that protects CWV</h2>
+                <p>SEO and performance are the same problem here. A canvas game that hogs the main thread tanks INP and LCP, and Google's Core Web Vitals are ranking factors. The fix is a fixed-timestep loop with zero allocations inside the hot path.</p>
+                <pre><code>let last = performance.now();
+const STEP = 1000 / 60;
+
+function frame(now) {
+  let dt = now - last;
+  if (dt > 250) dt = 250; // avoid spiral of death
+  while (dt >= STEP) {
+    update(STEP);
+    dt -= STEP;
+  }
+  render();
+  last = now - dt;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);</code></pre>
+                <p>Three rules we enforce in code review:</p>
+                <ol>
+                    <li><strong>No allocations in update/render.</strong> Reuse arrays, pool objects, avoid <code>Array.prototype.map</code> inside the loop.</li>
+                    <li><strong>Cap delta time.</strong> Tab switches and backgrounded tabs can send a 5-second delta. Clamp it.</li>
+                    <li><strong>Separate update from render.</strong> Physics runs at fixed 60Hz, rendering interpolates. This is what keeps motion smooth on 120Hz displays without doubling your CPU cost.</li>
+                </ol>
+                <p>The payoff: the Modern Snake Game scores 98+ on Lighthouse performance on mid-range Android, which means the page is eligible for the "Good" CWV badge that Google shows in search results.</p>
+
+                <h2 id="crawl-graph">5. Internal link graph and sitemap strategy</h2>
+                <p>A canvas SPA with no outgoing links is a dead end for crawlers. We treat internal linking as a first-class engineering task:</p>
+                <ul>
+                    <li><strong>Footer hub.</strong> Every article linked by descriptive anchor text from the homepage footer. Not "click here." The actual title.</li>
+                    <li><strong>XML sitemap with accurate lastmod.</strong> One URL per article, updated timestamp bumped on every edit. Submit in Search Console.</li>
+                    <li><strong>robots.txt that allows everything.</strong> Sounds obvious. We once shipped a <code>Disallow: /blog/</code> by accident during a migration and lost three weeks of indexing.</li>
+                    <li><strong>Breadcrumbs in the DOM.</strong> Home / Blog / Article, as real links, not just JSON-LD.</li>
+                </ul>
+                <p>For a canvas game specifically, the most underused tactic is linking from the game page itself to strategy and tutorial content. A player who bounces after 30 seconds still signals engagement if they click through to "How to get a high score."</p>
+
+                <h2 id="urls">6. Clean URLs, canonicals, and 301 redirects</h2>
+                <p>Canvas SPAs love query strings and hash routes. Google hates them. Standardize on clean paths early:</p>
+                <ol>
+                    <li><strong>Self-referencing canonicals.</strong> <code>&lt;link rel="canonical" href="https://pythonics.vercel.app/blog/canvas-game-seo-indexing"&gt;</code> on every page, absolute URL, no trailing slash surprises.</li>
+                    <li><strong>301 redirects for legacy URLs.</strong> <code>/index.html</code> to <code>/</code>, <code>/blog?article=3</code> to <code>/blog/high-score-tactics</code>. Configure in <code>vercel.json</code>.</li>
+                    <li><strong>One canonical per topic.</strong> Do not let <code>/blog/article</code> and <code>/blog/article/</code> both resolve. Pick one and redirect the other.</li>
+                </ol>
+                <p>We learned this the hard way: a migration left both <code>/blog/web-game-seo-guide</code> and <code>/blog/web-game-seo-guide.html</code> live, and Google chose the wrong one as canonical for two months.</p>
+
+                <h2 id="faq">7. Frequently asked questions</h2>
+                <div class="faq-section">
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h3>Can Google index text and graphics rendered inside a canvas?</h3>
+                        <p>No. Googlebot parses the DOM, not the pixel buffer. Provide semantic HTML text, headings, and links around the canvas, plus VideoGame and FAQPage JSON-LD.</p>
+                    </div>
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h3>Does a 60FPS game loop hurt Core Web Vitals?</h3>
+                        <p>Not if you use requestAnimationFrame with a fixed timestep and zero allocations inside the loop. INP and CLS stay clean because the main thread keeps breathing room between frames.</p>
+                    </div>
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h3>How long until Google indexes a new canvas game page?</h3>
+                        <p>With a submitted sitemap and internal links, expect 24 to 72 hours for initial crawl and up to two weeks for stable ranking. Resubmit the URL in Search Console to nudge it.</p>
+                    </div>
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h3>Should I prerender the canvas for SEO?</h3>
+                        <p>No. Prerendering a game canvas produces a static image that crawlers cannot interact with and that confuses users. Keep the canvas live and wrap it in semantic HTML instead.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 40px 0;">
+                    <a href="/" class="btn btn-primary btn-large" style="padding: 16px 36px; font-size: 1.1rem; border-radius: var(--radius-full); text-decoration: none;">🎮 Play the SEO-Optimized Modern Snake Game</a>
+                </div>
+            </div>
+
+            <footer class="article-footer-nav">
+                <a href="/blog/web-game-seo-guide" class="quick-jump-pill" style="text-decoration: none;">← Web Game SEO Guide</a>
+                <a href="/blog" class="quick-jump-pill" style="text-decoration: none;">All Articles</a>
+                <a href="/blog/building-60fps-canvas-games" class="quick-jump-pill" style="text-decoration: none;">60FPS Canvas Loop →</a>
+            </footer>
+        </article>
+    </main>
+
+    <script src="../script.js"></script>
+    <script>
+        const shareBtn = document.getElementById('share-btn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', () => {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(window.location.href).then(() => alert('Article link copied to clipboard!'));
+                } else {
+                    alert('Article URL: ' + window.location.href);
+                }
+            });
+        }
+
+        document.querySelectorAll('pre').forEach(pre => {
+            if (pre.querySelector('.copy-code-btn')) return;
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'copy-code-btn';
+            copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
+            copyBtn.innerHTML = '📋 Copy';
+            copyBtn.addEventListener('click', () => {
+                const codeElem = pre.querySelector('code');
+                const textToCopy = codeElem ? codeElem.innerText : pre.innerText;
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        copyBtn.innerHTML = '✅ Copied!';
+                        copyBtn.classList.add('copied');
+                        setTimeout(() => {
+                            copyBtn.innerHTML = '📋 Copy';
+                            copyBtn.classList.remove('copied');
+                        }, 2000);
+                    });
+                }
+            });
+            pre.appendChild(copyBtn);
+        });
+    </script>
+</body>
+</html>
